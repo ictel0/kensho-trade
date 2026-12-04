@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<a class="skip" href="#main">本文へスキップ</a>
 <div id="tsparticles"></div>
 
 <header class="site-header">
@@ -25,7 +26,7 @@
   </div>
 </header>
 
-<div class="wrap">
+<main class="wrap" id="main">
 
   <p class="pr-note">広告について：このページには広告（アフィリエイトリンク）が含まれる場合があります。リンク経由で申込・購入があった場合、運営者に報酬が発生することがあります。</p>
   <p class="page-updated">最終更新：2026年11月24日</p>
@@ -44,7 +45,7 @@
   <h2><span class="sec-no">2</span>データと条件</h2>
   <div class="table-scroll">
   <table>
-    <tr><th>項目</th><th>条件</th></tr>
+    <thead><tr><th scope="col">項目</th><th scope="col">条件</th></tr></thead>
     <tr><td>対象</td><td>金（1時間足）、WTI（1時間足）</td></tr>
     <tr><td>期間</td><td>2年</td></tr>
     <tr><td>日数</td><td class="num">614日</td></tr>
@@ -55,14 +56,14 @@
   <h2><span class="sec-no">3</span>結果</h2>
   <div class="table-scroll">
   <table>
-    <tr><th>対象</th><th>全時間帯の平均値動きの範囲</th><th>有意な時間帯</th></tr>
+    <thead><tr><th scope="col">対象</th><th scope="col">全時間帯の平均値動きの範囲</th><th scope="col">有意な時間帯</th></tr></thead>
     <tr><td>金（1時間足・2年）</td><td class="num">±$1.15 以内</td><td>なし</td></tr>
     <tr><td>WTI（1時間足・2年）</td><td class="num">±$0.04 以内</td><td>なし</td></tr>
   </table>
   </div>
   <figure class="viz">
     <figcaption>全24時間帯の平均値動きの範囲（1時間足・2年、$）</figcaption>
-    <svg viewBox="0 0 720 160" role="img" aria-label="棒グラフ"><line x1="250.0" y1="8" x2="250.0" y2="152" stroke="rgba(255,255,255,0.08)" stroke-width="1"/><line x1="442.0" y1="8" x2="442.0" y2="152" stroke="rgba(255,255,255,0.08)" stroke-width="1"/><line x1="634.0" y1="8" x2="634.0" y2="152" stroke="rgba(255,255,255,0.08)" stroke-width="1"/><line x1="442.0" y1="6" x2="442.0" y2="154" stroke="rgba(240,212,138,0.45)" stroke-width="1.5"/><text x="240" y="30.5" text-anchor="end" font-size="13.5" fill="#ece8dc">金 最大</text><rect x="442.0" y="16.0" width="177.8" height="20" rx="4" fill="#d9a441"/><text x="627.8" y="31.0" text-anchor="start" font-size="14" font-weight="700" fill="#f0d48a">+1.15</text><text x="240" y="66.5" text-anchor="end" font-size="13.5" fill="#ece8dc">金 最小</text><rect x="264.2" y="52.0" width="177.8" height="20" rx="4" fill="#e06652"/><text x="256.2" y="67.0" text-anchor="end" font-size="14" font-weight="700" fill="#e06652">-1.15</text><text x="240" y="102.5" text-anchor="end" font-size="13.5" fill="#ece8dc">WTI 最大</text><rect x="442.0" y="88.0" width="6.2" height="20" rx="4" fill="#6aa5d8"/><text x="456.2" y="103.0" text-anchor="start" font-size="14" font-weight="700" fill="#f0d48a">+0.04</text><text x="240" y="138.5" text-anchor="end" font-size="13.5" fill="#ece8dc">WTI 最小</text><rect x="435.8" y="124.0" width="6.2" height="20" rx="4" fill="#e06652"/><text x="427.8" y="139.0" text-anchor="end" font-size="14" font-weight="700" fill="#e06652">-0.04</text></svg>
+    <div class="viz-scroll"><svg viewBox="0 0 720 160" role="img" aria-label="棒グラフ"><line x1="250.0" y1="8" x2="250.0" y2="152" stroke="rgba(255,255,255,0.08)" stroke-width="1"/><line x1="442.0" y1="8" x2="442.0" y2="152" stroke="rgba(255,255,255,0.08)" stroke-width="1"/><line x1="634.0" y1="8" x2="634.0" y2="152" stroke="rgba(255,255,255,0.08)" stroke-width="1"/><line x1="442.0" y1="6" x2="442.0" y2="154" stroke="rgba(240,212,138,0.45)" stroke-width="1.5"/><text x="240" y="30.5" text-anchor="end" font-size="13.5" fill="#ece8dc">金 最大</text><rect x="442.0" y="16.0" width="177.8" height="20" rx="4" fill="#d9a441"/><text x="627.8" y="31.0" text-anchor="start" font-size="14" font-weight="700" fill="#f0d48a">+1.15</text><text x="240" y="66.5" text-anchor="end" font-size="13.5" fill="#ece8dc">金 最小</text><rect x="264.2" y="52.0" width="177.8" height="20" rx="4" fill="#e06652"/><text x="256.2" y="67.0" text-anchor="end" font-size="14" font-weight="700" fill="#e06652">-1.15</text><text x="240" y="102.5" text-anchor="end" font-size="13.5" fill="#ece8dc">WTI 最大</text><rect x="442.0" y="88.0" width="6.2" height="20" rx="4" fill="#6aa5d8"/><text x="456.2" y="103.0" text-anchor="start" font-size="14" font-weight="700" fill="#f0d48a">+0.04</text><text x="240" y="138.5" text-anchor="end" font-size="13.5" fill="#ece8dc">WTI 最小</text><rect x="435.8" y="124.0" width="6.2" height="20" rx="4" fill="#e06652"/><text x="427.8" y="139.0" text-anchor="end" font-size="14" font-weight="700" fill="#e06652">-0.04</text></svg></div>
     <p class="viz-note">WTIのバーは金の物差しでは見えないほど小さい。全時間帯がこの範囲に収まり、有意な偏りはなかった。</p>
   </figure>
 
@@ -84,8 +85,15 @@
     <p>免責：本ページの検証結果は過去データに基づくもので、将来の成果を保証するものではありません。本サイトは投資助言を行うものではなく、特定の金融商品の売買を推奨するものでもありません。投資の判断はご自身の責任で行ってください。</p>
   </footer>
 
-</div>
-<script src="particles.bundle.js"></script>
+</main>
+<script>
+  // 装飾粒子（約588KB）は「動きを減らす」設定時とモバイル幅では読み込まない（H3）
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && window.innerWidth > 600) {
+    var _ps = document.createElement('script');
+    _ps.src = 'particles.bundle.js';
+    document.body.appendChild(_ps);
+  }
+</script>
 <script src="fx.js"></script>
 </body>
 </html>

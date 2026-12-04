@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<a class="skip" href="#main">本文へスキップ</a>
 <div id="tsparticles"></div>
 
 <header class="site-header">
@@ -25,7 +26,7 @@
   </div>
 </header>
 
-<div class="wrap">
+<main class="wrap" id="main">
 
   <p class="pr-note">広告について：このページには広告（アフィリエイトリンク）が含まれる場合があります。リンク経由で申込・購入があった場合、運営者に報酬が発生することがあります。</p>
   <p class="page-updated">最終更新：2026年11月24日</p>
@@ -45,7 +46,7 @@
   <h2><span class="sec-no">2</span>データと条件</h2>
   <div class="table-scroll">
   <table>
-    <tr><th>項目</th><th>条件</th></tr>
+    <thead><tr><th scope="col">項目</th><th scope="col">条件</th></tr></thead>
     <tr><td>対象</td><td>金（米ドル建て、OKXの金連動パーペチュアルで代替測定）</td></tr>
     <tr><td>足型</td><td>日次ルール。水準へのタッチ判定は1分足、日の区切りはJST</td></tr>
     <tr><td>期間</td><td>下落（2026-09-25〜11-24）・上昇（2025-11-24〜2026-01-24）・横ばい（2026-03-25〜05-23）、各60日</td></tr>
@@ -57,7 +58,7 @@
   <h2><span class="sec-no">3</span>結果（地合い別・最終形）</h2>
   <div class="table-scroll">
   <table>
-    <tr><th>地合い</th><th class="num">件数</th><th class="num">勝率</th><th class="num">期待値/件</th><th class="num">PF</th></tr>
+    <thead><tr><th scope="col">地合い</th><th scope="col" class="num">件数</th><th scope="col" class="num">勝率</th><th scope="col" class="num">期待値/件</th><th scope="col" class="num">PF</th></tr></thead>
     <tr><td>下落</td><td class="num">14件</td><td class="num">57.1%</td><td class="num">+$14.88</td><td class="num">2.73</td></tr>
     <tr><td>上昇</td><td class="num">18件</td><td class="num">77.8%</td><td class="num">+$32.26</td><td class="num">10.83</td></tr>
     <tr><td>横ばい</td><td class="num">12件</td><td class="num">58.3%</td><td class="num">+$23.63</td><td class="num">3.73</td></tr>
@@ -65,7 +66,7 @@
   </div>
   <figure class="viz">
     <figcaption>地合い別の期待値（最終形・1件あたり・ネット、$/oz）</figcaption>
-    <svg viewBox="0 0 720 124" role="img" aria-label="棒グラフ"><line x1="250.0" y1="6" x2="250.0" y2="118" stroke="rgba(240,212,138,0.45)" stroke-width="1.5"/><text x="240" y="30.5" text-anchor="end" font-size="13.5" fill="#ece8dc">下落期間</text><rect x="250.0" y="16.0" width="119.0" height="20" rx="4" fill="#d9a441"/><text x="377.0" y="31.0" font-size="14" font-weight="700" fill="#f0d48a">+14.88</text><text x="240" y="66.5" text-anchor="end" font-size="13.5" fill="#ece8dc">上昇期間</text><rect x="250.0" y="52.0" width="258.1" height="20" rx="4" fill="#d9a441"/><text x="516.1" y="67.0" font-size="14" font-weight="700" fill="#f0d48a">+32.26</text><text x="240" y="102.5" text-anchor="end" font-size="13.5" fill="#ece8dc">横ばい期間</text><rect x="250.0" y="88.0" width="189.0" height="20" rx="4" fill="#d9a441"/><text x="447.0" y="103.0" font-size="14" font-weight="700" fill="#f0d48a">+23.63</text></svg>
+    <div class="viz-scroll"><svg viewBox="0 0 720 124" role="img" aria-label="棒グラフ"><line x1="250.0" y1="6" x2="250.0" y2="118" stroke="rgba(240,212,138,0.45)" stroke-width="1.5"/><text x="240" y="30.5" text-anchor="end" font-size="13.5" fill="#ece8dc">下落期間</text><rect x="250.0" y="16.0" width="119.0" height="20" rx="4" fill="#d9a441"/><text x="377.0" y="31.0" font-size="14" font-weight="700" fill="#f0d48a">+14.88</text><text x="240" y="66.5" text-anchor="end" font-size="13.5" fill="#ece8dc">上昇期間</text><rect x="250.0" y="52.0" width="258.1" height="20" rx="4" fill="#d9a441"/><text x="516.1" y="67.0" font-size="14" font-weight="700" fill="#f0d48a">+32.26</text><text x="240" y="102.5" text-anchor="end" font-size="13.5" fill="#ece8dc">横ばい期間</text><rect x="250.0" y="88.0" width="189.0" height="20" rx="4" fill="#d9a441"/><text x="447.0" y="103.0" font-size="14" font-weight="700" fill="#f0d48a">+23.63</text></svg></div>
     <p class="viz-note">損切りなしの形でもロングは3期間すべてプラス（+$14.14〜+$18.69）だった。数字は記事内の検証結果より。</p>
   </figure>
 
@@ -90,8 +91,15 @@
     <p>コスト前提：スプレッド $0.8/oz 差引後。前提が変われば結果も変わります。</p>
   </footer>
 
-</div>
-<script src="particles.bundle.js"></script>
+</main>
+<script>
+  // 装飾粒子（約588KB）は「動きを減らす」設定時とモバイル幅では読み込まない（H3）
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && window.innerWidth > 600) {
+    var _ps = document.createElement('script');
+    _ps.src = 'particles.bundle.js';
+    document.body.appendChild(_ps);
+  }
+</script>
 <script src="fx.js"></script>
 </body>
 </html>

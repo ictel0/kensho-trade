@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<a class="skip" href="#main">本文へスキップ</a>
 <div id="tsparticles"></div>
 
 <header class="site-header">
@@ -25,7 +26,7 @@
   </div>
 </header>
 
-<div class="wrap">
+<main class="wrap" id="main">
 
   <p class="pr-note">広告について：このページには広告（アフィリエイトリンク）が含まれる場合があります。リンク経由で申込・購入があった場合、運営者に報酬が発生することがあります。</p>
   <p class="page-updated">最終更新：2026年11月24日</p>
@@ -44,7 +45,7 @@
   <h2><span class="sec-no">1</span>共通の前提（簡易モデル）</h2>
   <div class="table-scroll">
   <table>
-    <tr><th>項目</th><th>前提</th></tr>
+    <thead><tr><th scope="col">項目</th><th scope="col">前提</th></tr></thead>
     <tr><td>準備資金</td><td>240万円（1ピンあたり資本80万円 × 最大3ピンの推奨形）</td></tr>
     <tr><td>1ピンのサイズ</td><td>金 1oz（= GMO 1枚）／ドル円 1万通貨（= 1ロット）</td></tr>
     <tr><td>リスク枠</td><td>同時保有全体が大きく逆行したときの損失が資本の2%以内に収まるサイズ感</td></tr>
@@ -58,7 +59,7 @@
   <h2><span class="sec-no">2</span>ルール別の逆算結果</h2>
   <div class="table-scroll">
   <table>
-    <tr><th>ルール</th><th class="num">期待値</th><th class="num">1件の期待利益（1ピン）</th><th class="num">必要件数</th><th class="num">期間の目安</th></tr>
+    <thead><tr><th scope="col">ルール</th><th scope="col" class="num">期待値</th><th scope="col" class="num">1件の期待利益（1ピン）</th><th scope="col" class="num">必要件数</th><th scope="col" class="num">期間の目安</th></tr></thead>
     <tr><td><a href="usdjpy-1m.html">ドル円1分足 フェード3ルール（平均）</a></td><td class="num">+2.04銭</td><td class="num">¥204</td><td class="num">約43,900件</td><td class="num">約13年</td></tr>
     <tr><td>売られすぎ反発（強い方の帯・30日検証）</td><td class="num">+$11.44</td><td class="num">¥1,819</td><td class="num">約4,900件</td><td class="num">約23年</td></tr>
     <tr><td><a href="macd-fade.html">金 MACD行き過ぎの逆張り（ルール決済）</a></td><td class="num">+$8.46</td><td class="num">¥1,345</td><td class="num">約6,600件</td><td class="num">約25年</td></tr>
@@ -73,7 +74,7 @@
 
   <figure class="viz">
     <figcaption>1億円までの期間の目安（年、全件執行・地合い維持の前提）</figcaption>
-    <svg viewBox="0 0 720 268" role="img" aria-label="棒グラフ"><line x1="250.0" y1="8" x2="250.0" y2="260" stroke="rgba(255,255,255,0.08)"/><line x1="634.0" y1="8" x2="634.0" y2="260" stroke="rgba(255,255,255,0.08)"/><line x1="250.0" y1="6" x2="250.0" y2="262" stroke="rgba(240,212,138,0.45)" stroke-width="1.5"/><text x="240" y="30.5" text-anchor="end" font-size="13.5" fill="#ece8dc">ドル円1分足（3ルール平均）</text><rect x="250.0" y="16.0" width="35.7" height="20" rx="4" fill="#6aa5d8"/><text x="293.7" y="31.0" font-size="14" font-weight="700" fill="#f0d48a">約13年</text><text x="240" y="66.5" text-anchor="end" font-size="13.5" fill="#ece8dc">売られすぎ反発</text><rect x="250.0" y="52.0" width="63.2" height="20" rx="4" fill="#d9a441"/><text x="321.2" y="67.0" font-size="14" font-weight="700" fill="#f0d48a">約23年</text><text x="240" y="102.5" text-anchor="end" font-size="13.5" fill="#ece8dc">MACD逆張り（ルール決済）</text><rect x="250.0" y="88.0" width="68.7" height="20" rx="4" fill="#d9a441"/><text x="326.7" y="103.0" font-size="14" font-weight="700" fill="#f0d48a">約25年</text><text x="240" y="138.5" text-anchor="end" font-size="13.5" fill="#ece8dc">日次レンジブレイク（ロング）</text><rect x="250.0" y="124.0" width="71.5" height="20" rx="4" fill="#d9a441"/><text x="329.5" y="139.0" font-size="14" font-weight="700" fill="#f0d48a">約26年</text><text x="240" y="174.5" text-anchor="end" font-size="13.5" fill="#ece8dc">MACD逆張り（予定決済）</text><rect x="250.0" y="160.0" width="167.7" height="20" rx="4" fill="#f0d48a"/><text x="425.7" y="175.0" font-size="14" font-weight="700" fill="#f0d48a">約61年</text><text x="240" y="210.5" text-anchor="end" font-size="13.5" fill="#ece8dc">時系列モメンタム</text><rect x="250.0" y="196.0" width="219.9" height="20" rx="4" fill="#f0d48a"/><text x="477.9" y="211.0" font-size="14" font-weight="700" fill="#f0d48a">約80年</text><text x="240" y="246.5" text-anchor="end" font-size="13.5" fill="#ece8dc">予兆フォロー</text><rect x="250.0" y="232.0" width="349.1" height="20" rx="4" fill="#e06652"/><text x="607.1" y="247.0" font-size="14" font-weight="700" fill="#f0d48a">約127年</text></svg>
+    <div class="viz-scroll"><svg viewBox="0 0 720 268" role="img" aria-label="棒グラフ"><line x1="250.0" y1="8" x2="250.0" y2="260" stroke="rgba(255,255,255,0.08)"/><line x1="634.0" y1="8" x2="634.0" y2="260" stroke="rgba(255,255,255,0.08)"/><line x1="250.0" y1="6" x2="250.0" y2="262" stroke="rgba(240,212,138,0.45)" stroke-width="1.5"/><text x="240" y="30.5" text-anchor="end" font-size="13.5" fill="#ece8dc">ドル円1分足（3ルール平均）</text><rect x="250.0" y="16.0" width="35.7" height="20" rx="4" fill="#6aa5d8"/><text x="293.7" y="31.0" font-size="14" font-weight="700" fill="#f0d48a">約13年</text><text x="240" y="66.5" text-anchor="end" font-size="13.5" fill="#ece8dc">売られすぎ反発</text><rect x="250.0" y="52.0" width="63.2" height="20" rx="4" fill="#d9a441"/><text x="321.2" y="67.0" font-size="14" font-weight="700" fill="#f0d48a">約23年</text><text x="240" y="102.5" text-anchor="end" font-size="13.5" fill="#ece8dc">MACD逆張り（ルール決済）</text><rect x="250.0" y="88.0" width="68.7" height="20" rx="4" fill="#d9a441"/><text x="326.7" y="103.0" font-size="14" font-weight="700" fill="#f0d48a">約25年</text><text x="240" y="138.5" text-anchor="end" font-size="13.5" fill="#ece8dc">日次レンジブレイク（ロング）</text><rect x="250.0" y="124.0" width="71.5" height="20" rx="4" fill="#d9a441"/><text x="329.5" y="139.0" font-size="14" font-weight="700" fill="#f0d48a">約26年</text><text x="240" y="174.5" text-anchor="end" font-size="13.5" fill="#ece8dc">MACD逆張り（予定決済）</text><rect x="250.0" y="160.0" width="167.7" height="20" rx="4" fill="#f0d48a"/><text x="425.7" y="175.0" font-size="14" font-weight="700" fill="#f0d48a">約61年</text><text x="240" y="210.5" text-anchor="end" font-size="13.5" fill="#ece8dc">時系列モメンタム</text><rect x="250.0" y="196.0" width="219.9" height="20" rx="4" fill="#f0d48a"/><text x="477.9" y="211.0" font-size="14" font-weight="700" fill="#f0d48a">約80年</text><text x="240" y="246.5" text-anchor="end" font-size="13.5" fill="#ece8dc">予兆フォロー</text><rect x="250.0" y="232.0" width="349.1" height="20" rx="4" fill="#e06652"/><text x="607.1" y="247.0" font-size="14" font-weight="700" fill="#f0d48a">約127年</text></svg></div>
     <p class="viz-note">期間が短い順。ドル円は発火件数の多さで稼ぐ形、予兆フォローは発火が少なく現実的でない。時系列モメンタムは年率換算。</p>
   </figure>
 
@@ -95,8 +96,15 @@
     <p>前提：金 $3,630/oz、ドル円 ¥159、準備資金240万円の簡易モデル。前提が変われば結果も変わります。</p>
   </footer>
 
-</div>
-<script src="particles.bundle.js"></script>
+</main>
+<script>
+  // 装飾粒子（約588KB）は「動きを減らす」設定時とモバイル幅では読み込まない（H3）
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && window.innerWidth > 600) {
+    var _ps = document.createElement('script');
+    _ps.src = 'particles.bundle.js';
+    document.body.appendChild(_ps);
+  }
+</script>
 <script src="fx.js"></script>
 </body>
 </html>

@@ -65,14 +65,63 @@
     });
 
     var tick = 0;
-    (function animate() {
-      tick += 0.008;
+    function renderFrame() {
       coin.rotate.y = tick;
       coin.rotate.x = Math.sin(tick * 0.6) * 0.35;
       illo.updateRenderGraph();
-      requestAnimationFrame(animate);
-    })();
+    }
+    // 「動きを減らす」設定では回転させず静止画だけ描く（H3）
+    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduceMotion) {
+      renderFrame();
+    } else {
+      // タブ非表示・画面外ではアニメーションを止める（L6）
+      var rafId = null;
+      var inView = true;
+      function loop() {
+        tick += 0.008;
+        renderFrame();
+        rafId = requestAnimationFrame(loop);
+      }
+      function start() {
+        if (rafId === null && inView && !document.hidden) {
+          rafId = requestAnimationFrame(loop);
+        }
+      }
+      function stop() {
+        if (rafId !== null) {
+          cancelAnimationFrame(rafId);
+          rafId = null;
+        }
+      }
+      document.addEventListener('visibilitychange', function () {
+        if (document.hidden) { stop(); } else { start(); }
+      });
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function (entries) {
+          inView = entries[0].isIntersecting;
+          if (inView) { start(); } else { stop(); }
+        }).observe(heroCanvas);
+      }
+      start();
+    }
   }
+
+  /* ---------- 表の横スクロール：続きがある側に影を出す（L2） ---------- */
+  document.querySelectorAll('.table-scroll').forEach(function (el) {
+    var wrap = document.createElement('div');
+    wrap.className = 'table-scroll-wrap';
+    el.parentNode.insertBefore(wrap, el);
+    wrap.appendChild(el);
+    function updateShadow() {
+      var max = el.scrollWidth - el.clientWidth;
+      wrap.classList.toggle('more-left', el.scrollLeft > 4);
+      wrap.classList.toggle('more-right', max - el.scrollLeft > 4);
+    }
+    el.addEventListener('scroll', updateShadow, { passive: true });
+    window.addEventListener('resize', updateShadow);
+    updateShadow();
+  });
 
   /* ---------- カードのチルト ---------- */
   var fine = window.matchMedia('(pointer: fine)').matches;

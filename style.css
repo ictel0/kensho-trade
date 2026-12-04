@@ -30,7 +30,7 @@
 
 * { box-sizing: border-box; }
 
-html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 160px; }
 
 body {
   margin: 0;
@@ -52,6 +52,29 @@ body {
 
 a { color: var(--gold-bright); }
 a:hover { text-decoration-thickness: 2px; }
+
+/* キーボード操作時のフォーカス表示（M1） */
+a:focus-visible, button:focus-visible, input:focus-visible,
+select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
+  outline: 2px solid var(--gold-bright);
+  outline-offset: 2px;
+}
+
+/* スキップリンク（L5） */
+.skip {
+  position: absolute;
+  left: 12px;
+  top: -80px;
+  z-index: 50;
+  background: #141a23;
+  color: var(--gold-bright);
+  padding: 10px 18px;
+  border: 1px solid var(--gold);
+  border-radius: 999px;
+  text-decoration: none;
+  transition: top 0.2s ease;
+}
+.skip:focus { top: 10px; }
 
 /* ---------- 粒子背景（tsParticles） ---------- */
 #tsparticles {
@@ -94,6 +117,10 @@ a:hover { text-decoration-thickness: 2px; }
   color: transparent;
   text-shadow: 0 0 26px rgba(217, 164, 65, 0.25);
 }
+/* background-clip: text 非対応環境では通常色で表示する（L4） */
+@supports not ((background-clip: text) or (-webkit-background-clip: text)) {
+  .site-name, h1 .hl { color: var(--gold-bright); background: none; }
+}
 .site-tagline {
   margin: 2px 0 0;
   font-size: 13px;
@@ -103,7 +130,7 @@ a:hover { text-decoration-thickness: 2px; }
 .site-nav a {
   text-decoration: none;
   color: var(--ink);
-  padding: 3px 14px;
+  padding: 8px 14px;
   border-radius: 999px;
   border: 1px solid var(--line-soft);
   background: rgba(255, 255, 255, 0.03);
@@ -226,7 +253,8 @@ th {
   color: var(--gold-bright);
   font-weight: 700;
 }
-tbody tr:nth-child(even) td { background: rgba(255, 255, 255, 0.02); }
+/* 先頭行を thead に分離したため、縞の位相を従来表示に合わせて odd に変更（M2） */
+tbody tr:nth-child(odd) td { background: rgba(255, 255, 255, 0.02); }
 td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
 
 /* ---------- カード（一覧・節目） ---------- */
@@ -248,7 +276,13 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
   border-color: rgba(240, 212, 138, 0.4);
 }
 .card h3 { margin: 0 0 4px; font-size: 16.5px; }
-.card h3 a { text-decoration: none; color: var(--ink); }
+.card h3 a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: rgba(240, 212, 138, 0.55);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
 .card h3 a:hover { color: var(--gold-bright); text-decoration: underline; }
 .card p { margin: 0; font-size: 14px; color: var(--muted); }
 .card .result-line {
@@ -331,7 +365,7 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
 }
 .kpi-l {
   display: block;
-  font-size: 11.5px;
+  font-size: 12px;
   color: var(--muted);
   margin-top: 2px;
   line-height: 1.45;
@@ -356,6 +390,35 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
 }
 .viz svg { width: 100%; height: auto; display: block; }
 .viz svg text { font-family: inherit; }
+/* グラフは横スクロールで文字の実寸を保つ（H1。.table-scroll と同じ方式） */
+.viz-scroll { overflow-x: auto; }
+.viz-scroll svg { min-width: 660px; }
+/* 表の横スクロールの気づき（L2。影は fx.js がスクロール位置で出し分ける） */
+.table-scroll-wrap { position: relative; }
+.table-scroll-wrap::before,
+.table-scroll-wrap::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 28px;
+  pointer-events: none;
+  z-index: 3;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+.table-scroll-wrap::before {
+  left: 0;
+  border-radius: var(--radius) 0 0 var(--radius);
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0));
+}
+.table-scroll-wrap::after {
+  right: 0;
+  border-radius: 0 var(--radius) var(--radius) 0;
+  background: linear-gradient(-90deg, rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0));
+}
+.table-scroll-wrap.more-left::before { opacity: 1; }
+.table-scroll-wrap.more-right::after { opacity: 1; }
 .viz-note {
   font-size: 13px;
   color: var(--muted);
@@ -378,7 +441,7 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
 
 /* ---------- モバイル ---------- */
 @media (max-width: 600px) {
-  body { font-size: 15px; }
+  /* 本文は16pxを維持する（L7） */
   h1 { font-size: 24px; }
   h2 { font-size: 17px; }
   .hero { flex-direction: column; text-align: center; gap: 0; }

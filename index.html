@@ -19,6 +19,7 @@
 </style>
 </head>
 <body>
+<a class="skip" href="#main">本文へスキップ</a>
 <div id="tsparticles"></div>
 
 <header class="site-header">
@@ -37,13 +38,13 @@
   </div>
 </header>
 
-<div class="wrap">
+<main class="wrap" id="main">
 
   <p class="pr-note">広告について：このページには広告（アフィリエイトリンク）が含まれる場合があります。リンク経由で申込・購入があった場合、運営者に報酬が発生することがあります。</p>
   <p class="page-updated">最終更新：2026年11月26日</p>
 
   <section class="hero">
-    <div class="hero-visual"><canvas id="zdog-hero" width="280" height="280"></canvas></div>
+    <div class="hero-visual"><canvas id="zdog-hero" width="280" height="280" aria-hidden="true"></canvas></div>
     <div class="hero-copy">
       <h1>「効くと言われる手法」を、<span class="hl">固定ルールで測り直す</span></h1>
       <p class="lead">このサイトは、トレード手法を後付けの解釈が入らない固定ルールに落とし込み、過去データで測った結果を公開する検証サイトです。<strong>対象は金（ゴールド）・銀（シルバー）・WTI原油・ドル円が中心</strong>で、日経225構成銘柄の検証も扱います。良い結果だけでなく、<strong>マイナスだった結果、件数が足りなかった結果、「優位性なし」と判定した手法も、同じ書式で全部載せます。</strong></p>
@@ -189,8 +190,15 @@
     <p>検証に使うコスト前提（スプレッド等）は各記事に明記しています。前提が変われば結果も変わります。</p>
   </footer>
 
-</div>
-<script src="particles.bundle.js"></script>
+</main>
+<script>
+  // 装飾粒子（約588KB）は「動きを減らす」設定時とモバイル幅では読み込まない（H3）
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && window.innerWidth > 600) {
+    var _ps = document.createElement('script');
+    _ps.src = 'particles.bundle.js';
+    document.body.appendChild(_ps);
+  }
+</script>
 <script src="zdog.min.js"></script>
 <script src="fx.js"></script>
 </body>
